@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: BSD-2-Clause
  */
 
+#import "PVPrint.h"
 #import "PVViewer.h"
 #import "PVExport.h"
 #import "PVImage.h"
@@ -1260,6 +1261,17 @@ PVDateString (NSDate *d)
       return;
     }
   [PVExport runForWindow: window bitmap: rep path: path pageLabel: label];
+}
+
+/* File > Print…: every page of a PDF (the panel's range picks some), or
+   the picture as shown, turned and fitted to the sheet. */
+- (void) printDocument: (id)sender
+{
+  [PVPrint printPDF: isPDF ? pdf : nil
+             bitmap: isPDF ? nil : bitmap
+           quarters: turned
+               name: [path lastPathComponent]
+             window: window];
 }
 
 /* ---- the slideshow ---- */
