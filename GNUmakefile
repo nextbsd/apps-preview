@@ -20,10 +20,10 @@ GNUSTEP_INSTALLATION_DOMAIN = SYSTEM
 
 APP_NAME = Preview
 Preview_OBJC_FILES = main.m PVController.m PVViewer.m PVViews.m PVStyle.m \
-	PVImage.m PVPDFDocument.m PVExport.m PVSlideshow.m
+	PVImage.m PVPDFDocument.m PVExport.m PVSlideshow.m PVPrint.m
 Preview_CC_FILES = PVPoppler.cc
 Preview_HEADER_FILES = PVController.h PVViewer.h PVViews.h PVStyle.h \
-	PVImage.h PVPDFDocument.h PVExport.h PVSlideshow.h PVPoppler.h
+	PVImage.h PVPDFDocument.h PVExport.h PVSlideshow.h PVPoppler.h PVPrint.h
 Preview_RESOURCE_FILES = Resources/Preview.png Resources/Preview.help
 Preview_APPLICATION_ICON = Preview.png
 Preview_OBJCFLAGS = -Wall -Wextra -Wno-unused-parameter

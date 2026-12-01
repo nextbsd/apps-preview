@@ -114,6 +114,8 @@ PVSubmenu (NSMenu *menu, NSString *title)
   PVAddItem (file, @"Save", @selector(saveDocument:), @"s", 0);
   PVAddItem (file, @"Export…", @selector(exportDocument:), @"e", 0);
   [file addItem: [NSMenuItem separatorItem]];
+  PVAddItem (file, @"Print…", @selector(printDocument:), @"p", 0);
+  [file addItem: [NSMenuItem separatorItem]];
   PVAddItem (file, @"Get Info", @selector(showInfo:), @"i", 0);
 
   edit = PVSubmenu (menu, @"Edit");
