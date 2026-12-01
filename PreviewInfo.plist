@@ -16,43 +16,52 @@
   CFBundleShortVersionString = "27.0";
   CFBundleVersion = "27.0";
   /* What Preview shows, as GNUstep's workspace reads it: files of these
-     extensions open in Preview from File Viewer (after make_services). */
+     extensions open in Preview from File Viewer (after make_services,
+     which Workspace runs at every login). NSIcon gives them Preview's
+     icon in File Viewer and on the desktop; without one GNUstep shows
+     its unknown-file "?". */
   NSTypes = (
     {
       NSName = "PNG image";
       NSHumanReadableName = "PNG image";
       NSUnixExtensions = (png);
       NSRole = Viewer;
+      NSIcon = "Preview.png";
     },
     {
       NSName = "JPEG image";
       NSHumanReadableName = "JPEG image";
       NSUnixExtensions = (jpg, jpeg, jpe);
       NSRole = Viewer;
+      NSIcon = "Preview.png";
     },
     {
       NSName = "TIFF image";
       NSHumanReadableName = "TIFF image";
       NSUnixExtensions = (tif, tiff);
       NSRole = Viewer;
+      NSIcon = "Preview.png";
     },
     {
       NSName = "GIF image";
       NSHumanReadableName = "GIF image";
       NSUnixExtensions = (gif);
       NSRole = Viewer;
+      NSIcon = "Preview.png";
     },
     {
       NSName = "BMP image";
       NSHumanReadableName = "BMP image";
       NSUnixExtensions = (bmp);
       NSRole = Viewer;
+      NSIcon = "Preview.png";
     },
     {
       NSName = "PDF document";
       NSHumanReadableName = "PDF document";
       NSUnixExtensions = (pdf);
       NSRole = Viewer;
+      NSIcon = "Preview.png";
     }
   );
 }
