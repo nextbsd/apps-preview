@@ -45,6 +45,10 @@ typedef struct
 /* NULL when the file isn't a PDF poppler can read; *locked is set when it
    is encrypted with a password. */
 PVPDF *PVPDFOpen (const char *path, int *locked);
+/* The same, unlocking an encrypted PDF with `password` (its user or owner
+   password; NULL for none): *locked stays set when it's wrong. */
+PVPDF *PVPDFOpenWithPassword (const char *path, const char *password,
+                              int *locked);
 void PVPDFClose (PVPDF *pdf);
 
 int PVPDFPageCount (PVPDF *pdf);

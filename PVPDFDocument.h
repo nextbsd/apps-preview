@@ -51,6 +51,11 @@
 }
 /* nil when it can't be opened; *locked when it needs a password. */
 + (PVPDFDocument *) documentWithPath: (NSString *)path locked: (BOOL *)locked;
+/* The same, for an encrypted PDF: *locked stays YES when `password` is
+   wrong. The password is used to open the file and not kept. */
++ (PVPDFDocument *) documentWithPath: (NSString *)path
+                            password: (NSString *)password
+                              locked: (BOOL *)locked;
 
 - (NSString *) path;
 - (int) pageCount;

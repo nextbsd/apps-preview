@@ -158,6 +158,77 @@ PVQuoted (NSString *s)
   return found;
 }
 
+/* The password panel for an encrypted PDF: its name, a secure field,
+   Cancel and Open. nil when cancelled. `wrong`: the last one didn't
+   open it. */
+static NSString *
+PVAskPassword (NSString *name, BOOL wrong)
+{
+  NSPanel *panel = [[NSPanel alloc]
+    initWithContentRect: NSMakeRect (0, 0, 400, 150)
+              styleMask: NSTitledWindowMask
+                backing: NSBackingStoreBuffered
+                  defer: NO];
+  NSView *cv = [panel contentView];
+  NSImageView *icon = AUTORELEASE ([[NSImageView alloc]
+    initWithFrame: NSMakeRect (20, 70, 56, 56)]);
+  NSTextField *title = AUTORELEASE ([[NSTextField alloc]
+    initWithFrame: NSMakeRect (92, 104, 290, 22)]);
+  NSTextField *note = AUTORELEASE ([[NSTextField alloc]
+    initWithFrame: NSMakeRect (92, 84, 290, 18)]);
+  NSSecureTextField *field = AUTORELEASE ([[NSSecureTextField alloc]
+    initWithFrame: NSMakeRect (92, 54, 290, 24)]);
+  NSButton *open = AUTORELEASE ([[NSButton alloc]
+    initWithFrame: NSMakeRect (292, 12, 90, 28)]);
+  NSButton *cancel = AUTORELEASE ([[NSButton alloc]
+    initWithFrame: NSMakeRect (194, 12, 90, 28)]);
+  NSString *result = nil;
+  NSInteger answer;
+  NSTextField *t;
+  NSEnumerator *e;
+
+  [panel setTitle: @"Locked PDF"];
+  [icon setImage: [NSApp applicationIconImage]];
+  [icon setImageScaling: NSImageScaleProportionallyUpOrDown];
+  e = [[NSArray arrayWithObjects: title, note, nil] objectEnumerator];
+  while ((t = [e nextObject]) != nil)
+    {
+      [t setEditable: NO];
+      [t setSelectable: NO];
+      [t setBordered: NO];
+      [t setBezeled: NO];
+      [t setDrawsBackground: NO];
+    }
+  [title setStringValue: [NSString stringWithFormat:
+    @"\u201c%@\u201d is locked with a password.", name]];
+  [note setStringValue: wrong ? @"That password didn't open it. Try again:"
+                              : @"Enter the password to open it:"];
+  [note setFont: [NSFont systemFontOfSize: 11.0]];
+  [open setTitle: @"Open"];
+  [open setKeyEquivalent: @"\r"];
+  [open setTarget: NSApp];
+  [open setAction: @selector (stopModal)];
+  [cancel setTitle: @"Cancel"];
+  [cancel setKeyEquivalent: @"\033"];
+  [cancel setTarget: NSApp];
+  [cancel setAction: @selector (abortModal)];
+  [cv addSubview: icon];
+  [cv addSubview: title];
+  [cv addSubview: note];
+  [cv addSubview: field];
+  [cv addSubview: open];
+  [cv addSubview: cancel];
+  [panel center];
+  [panel makeFirstResponder: field];
+  answer = [NSApp runModalForWindow: panel];
+  if (answer == NSModalResponseStop)
+    result = AUTORELEASE ([[field stringValue] copy]);
+  [field setStringValue: @""];
+  [panel orderOut: nil];
+  RELEASE (panel);
+  return result;
+}
+
 - (id) initWithPath: (NSString *)p
 {
   NSRect visible = [[NSScreen mainScreen] visibleFrame], frame;
@@ -181,6 +252,26 @@ PVQuoted (NSString *s)
       BOOL locked = NO;
 
       pdf = RETAIN ([PVPDFDocument documentWithPath: p locked: &locked]);
+      /* Encrypted: ask for its password until it opens or the person
+         cancels. The password only opens the file; it isn't kept. */
+      {
+        BOOL wrong = NO;
+
+        while (pdf == nil && locked)
+          {
+            NSString *password = PVAskPassword ([p lastPathComponent], wrong);
+
+            if (password == nil)
+              {
+                RELEASE (self);
+                return nil;
+              }
+            pdf = RETAIN ([PVPDFDocument documentWithPath: p
+                                                 password: password
+                                                   locked: &locked]);
+            wrong = YES;
+          }
+      }
       if (pdf == nil)
         {
           if (locked)

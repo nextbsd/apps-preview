@@ -74,6 +74,12 @@ PVOwnQuarters (poppler::page *p)
 extern "C" PVPDF *
 PVPDFOpen (const char *path, int *locked)
 {
+  return PVPDFOpenWithPassword (path, NULL, locked);
+}
+
+extern "C" PVPDF *
+PVPDFOpenWithPassword (const char *path, const char *password, int *locked)
+{
   poppler::document *doc;
   PVPDF *pdf;
 
@@ -83,6 +89,10 @@ PVPDFOpen (const char *path, int *locked)
   doc = poppler::document::load_from_file (path);
   if (doc == NULL)
     return NULL;
+  /* unlock() answers whether it's still locked; either password opens
+     it for reading. */
+  if (doc->is_locked () && password != NULL && password[0] != '\0')
+    (void) doc->unlock (password, password);
   if (doc->is_locked ())
     {
       if (locked != NULL)

@@ -89,8 +89,16 @@
 
 + (PVPDFDocument *) documentWithPath: (NSString *)p locked: (BOOL *)locked
 {
+  return [self documentWithPath: p password: nil locked: locked];
+}
+
++ (PVPDFDocument *) documentWithPath: (NSString *)p
+                            password: (NSString *)password
+                              locked: (BOOL *)locked
+{
   int isLocked = 0;
-  PVPDF *pdf = PVPDFOpen ([p fileSystemRepresentation], &isLocked);
+  PVPDF *pdf = PVPDFOpenWithPassword ([p fileSystemRepresentation],
+                                      [password UTF8String], &isLocked);
   PVPDFDocument *d;
   int i;
 
