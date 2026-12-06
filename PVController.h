@@ -17,8 +17,12 @@
   NSMutableArray *viewers;
   NSMenu *recentMenu;
   BOOL launched;
+  NSOpenPanel *offer;	/* the Open panel offered at launch, while up */
+  BOOL offerCancelled;
 }
 - (BOOL) openPath: (NSString *)path;
+/* Take down the Open panel offered at launch, if it is up. */
+- (void) endOffer;
 @end
 
 #endif
