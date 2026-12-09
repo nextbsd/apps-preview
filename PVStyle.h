@@ -59,6 +59,25 @@ extern NSString *const PVStyleChangedNotification;
 + (NSString *) sizeString: (long long)bytes;
 @end
 
+/* Spacing in the Info, Export and password panels: the theme's
+   AppearanceMetrics.h (nextbsd/nextbsd#871), so they line up with every
+   other NextBSD window. */
+#define PVSideMargin 24.0	/* METRICS_CONTENT_SIDE_MARGIN */
+#define PVTopMargin 15.0	/* METRICS_CONTENT_TOP_MARGIN */
+#define PVBottomMargin 20.0	/* METRICS_CONTENT_BOTTOM_MARGIN */
+#define PVPushWidth 100.0	/* METRICS_BUTTON_MIN_WIDTH */
+#define PVPushHeight 20.0	/* METRICS_BUTTON_HEIGHT */
+#define PVPushGap 12.0		/* METRICS_BUTTON_HORIZ_INTERSPACE */
+#define PVFieldHeight 22.0	/* METRICS_TEXT_INPUT_FIELD_HEIGHT */
+#define PVLabelGap 8.0		/* METRICS_SPACE_8: a control and its label */
+#define PVStackGap 16.0		/* METRICS_SPACE_16: two controls stacked */
+#define PVGroupGap 20.0		/* METRICS_SPACE_20: two groups */
+#define PVAlertIcon 64.0	/* METRICS_ICON_SIDE */
+#define PVAlertInset 24.0	/* METRICS_ICON_LEFT, METRICS_ICON_TOP */
+#define PVAlertTextLeft 104.0	/* METRICS_TEXT_LEFT */
+#define PVTextFontSize 13.0	/* METRICS_FONT_SYSTEM_REGULAR_13 */
+#define PVSmallFontSize 11.0	/* METRICS_FONT_SYSTEM_REGULAR_11 */
+
 /* The mockup's glyphs. */
 #define PVGlyphSidebar @"M4 5h16v14H4zM9 5v14"
 #define PVGlyphZoomOut @"M10.5 4a6.5 6.5 0 1 0 .01 0M15.5 15.5L20 20M7.5 10.5h6"

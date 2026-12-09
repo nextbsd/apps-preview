@@ -165,24 +165,40 @@ PVQuoted (NSString *s)
 static NSString *
 PVAskPassword (NSString *name, BOOL wrong)
 {
+  /* Laid out as an alert: the icon and the text 24 from the top, the
+     field under the note, the buttons bottom right. */
+  const CGFloat width = 420;
+  const CGFloat textWidth = width - PVAlertTextLeft - PVSideMargin;
+  const CGFloat height = PVAlertInset + 22 + PVLabelGap + 18 + PVLabelGap
+    + PVFieldHeight + PVGroupGap + PVPushHeight + PVBottomMargin;
   NSPanel *panel = [[NSPanel alloc]
-    initWithContentRect: NSMakeRect (0, 0, 400, 150)
+    initWithContentRect: NSMakeRect (0, 0, width, height)
               styleMask: NSTitledWindowMask
                 backing: NSBackingStoreBuffered
                   defer: NO];
   NSView *cv = [panel contentView];
   NSImageView *icon = AUTORELEASE ([[NSImageView alloc]
-    initWithFrame: NSMakeRect (20, 70, 56, 56)]);
+    initWithFrame: NSMakeRect (PVAlertInset,
+                               height - PVAlertInset - PVAlertIcon,
+                               PVAlertIcon, PVAlertIcon)]);
   NSTextField *title = AUTORELEASE ([[NSTextField alloc]
-    initWithFrame: NSMakeRect (92, 104, 290, 22)]);
+    initWithFrame: NSMakeRect (PVAlertTextLeft, height - PVAlertInset - 22,
+                               textWidth, 22)]);
   NSTextField *note = AUTORELEASE ([[NSTextField alloc]
-    initWithFrame: NSMakeRect (92, 84, 290, 18)]);
+    initWithFrame: NSMakeRect (PVAlertTextLeft,
+                               height - PVAlertInset - 22 - PVLabelGap - 18,
+                               textWidth, 18)]);
   NSSecureTextField *field = AUTORELEASE ([[NSSecureTextField alloc]
-    initWithFrame: NSMakeRect (92, 54, 290, 24)]);
+    initWithFrame: NSMakeRect (PVAlertTextLeft,
+                               PVBottomMargin + PVPushHeight + PVGroupGap,
+                               textWidth, PVFieldHeight)]);
   NSButton *open = AUTORELEASE ([[NSButton alloc]
-    initWithFrame: NSMakeRect (292, 12, 90, 28)]);
+    initWithFrame: NSMakeRect (width - PVSideMargin - PVPushWidth,
+                               PVBottomMargin, PVPushWidth, PVPushHeight)]);
   NSButton *cancel = AUTORELEASE ([[NSButton alloc]
-    initWithFrame: NSMakeRect (194, 12, 90, 28)]);
+    initWithFrame: NSMakeRect (width - PVSideMargin - 2 * PVPushWidth
+                               - PVPushGap, PVBottomMargin,
+                               PVPushWidth, PVPushHeight)]);
   NSString *result = nil;
   NSInteger answer;
   NSTextField *t;
@@ -204,7 +220,7 @@ PVAskPassword (NSString *name, BOOL wrong)
     @"\u201c%@\u201d is locked with a password.", name]];
   [note setStringValue: wrong ? @"That password didn't open it. Try again:"
                               : @"Enter the password to open it:"];
-  [note setFont: [NSFont systemFontOfSize: 11.0]];
+  [note setFont: [NSFont systemFontOfSize: PVSmallFontSize]];
   [open setTitle: @"Open"];
   [open setKeyEquivalent: @"\r"];
   [open setTarget: NSApp];
@@ -1251,12 +1267,14 @@ PVDateString (NSDate *d)
 {
   NSArray *rows = [self infoRows];
   NSView *content;
-  NSFont *font = [PVStyle fontOfSize: 12.5 bold: NO];
-  CGFloat width = 420, labelWidth = 110, rowHeight = 26, y, height;
+  NSFont *font = [PVStyle fontOfSize: PVTextFontSize bold: NO];
+  CGFloat labelWidth = 110, valueWidth = 268, rowHeight = 26, y, height;
+  CGFloat width = PVSideMargin + labelWidth + PVLabelGap + valueWidth
+    + PVSideMargin;
   NSRect frame;
   NSUInteger i;
 
-  height = 12 + [rows count] * rowHeight + 12;
+  height = PVTopMargin + [rows count] * rowHeight + PVBottomMargin;
   if (infoPanel == nil)
     {
       infoPanel = [[NSPanel alloc]
@@ -1288,7 +1306,7 @@ PVDateString (NSDate *d)
   [infoPanel setBackgroundColor: [PVStyle window]];
   content = AUTORELEASE ([[NSView alloc]
                            initWithFrame: NSMakeRect (0, 0, width, height)]);
-  y = height - 12;
+  y = height - PVTopMargin;
   for (i = 0; i < [rows count]; i++)
     {
       NSArray *row = [rows objectAtIndex: i];
@@ -1296,8 +1314,11 @@ PVDateString (NSDate *d)
 
       y -= rowHeight;
       rule = AUTORELEASE ([[NSBox alloc] initWithFrame:
-                                           NSMakeRect (16, y + rowHeight - 1,
-                                                       width - 32, 1)]);
+                                           NSMakeRect (PVSideMargin,
+                                                       y + rowHeight - 1,
+                                                       width
+                                                       - 2 * PVSideMargin,
+                                                       1)]);
       [rule setBoxType: NSBoxCustom];
       [rule setBorderType: NSNoBorder];
       [rule setFillColor: [PVStyle line]];
@@ -1305,15 +1326,17 @@ PVDateString (NSDate *d)
       if (i > 0)
         [content addSubview: rule];
       {
-        NSTextField *key = PVLabel (NSMakeRect (16, y + 4, labelWidth, 18),
+        NSTextField *key = PVLabel (NSMakeRect (PVSideMargin, y + 4,
+                                                labelWidth, 18),
                                     [row objectAtIndex: 0], font,
                                     [PVStyle dim], NSRightTextAlignment);
 
         [key setSelectable: NO];
         [content addSubview: key];
       }
-      [content addSubview: PVLabel (NSMakeRect (16 + labelWidth + 10, y + 4,
-                                                width - labelWidth - 42, 18),
+      [content addSubview: PVLabel (NSMakeRect (PVSideMargin + labelWidth
+                                                + PVLabelGap, y + 4,
+                                                valueWidth, 18),
                                     [row objectAtIndex: 1], font,
                                     [PVStyle text], NSLeftTextAlignment)];
     }
