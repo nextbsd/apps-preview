@@ -204,7 +204,7 @@ PVAskPassword (NSString *name, BOOL wrong)
   NSTextField *t;
   NSEnumerator *e;
 
-  [panel setTitle: @"Locked PDF"];
+  [panel setTitle: NSLocalizedString(@"Locked PDF", nil)];
   [icon setImage: [NSApp applicationIconImage]];
   [icon setImageScaling: NSImageScaleProportionallyUpOrDown];
   e = [[NSArray arrayWithObjects: title, note, nil] objectEnumerator];
@@ -217,15 +217,15 @@ PVAskPassword (NSString *name, BOOL wrong)
       [t setDrawsBackground: NO];
     }
   [title setStringValue: [NSString stringWithFormat:
-    @"\u201c%@\u201d is locked with a password.", name]];
-  [note setStringValue: wrong ? @"That password didn't open it. Try again:"
-                              : @"Enter the password to open it:"];
+    NSLocalizedString(@"“%@” is locked with a password.", nil), name]];
+  [note setStringValue: wrong ? NSLocalizedString(@"That password didn't open it. Try again:", nil)
+                              : NSLocalizedString(@"Enter the password to open it:", nil)];
   [note setFont: [NSFont systemFontOfSize: PVSmallFontSize]];
-  [open setTitle: @"Open"];
+  [open setTitle: NSLocalizedString(@"Open", nil)];
   [open setKeyEquivalent: @"\r"];
   [open setTarget: NSApp];
   [open setAction: @selector (stopModal)];
-  [cancel setTitle: @"Cancel"];
+  [cancel setTitle: NSLocalizedString(@"Cancel", nil)];
   [cancel setKeyEquivalent: @"\033"];
   [cancel setTarget: NSApp];
   [cancel setAction: @selector (abortModal)];
@@ -292,12 +292,12 @@ PVAskPassword (NSString *name, BOOL wrong)
       if (pdf == nil)
         {
           if (locked)
-            NSRunAlertPanel (@"This PDF is locked with a password.",
-                             @"Preview can't open %@: it needs a password.",
+            NSRunAlertPanel (NSLocalizedString(@"This PDF is locked with a password.", nil),
+                             NSLocalizedString(@"Preview can't open %@: it needs a password.", nil),
                              @"OK", nil, nil, [p lastPathComponent]);
           else
-            NSRunAlertPanel (@"The PDF couldn't be opened.",
-                             @"%@ is damaged, or isn't a PDF.", @"OK", nil,
+            NSRunAlertPanel (NSLocalizedString(@"The PDF couldn't be opened.", nil),
+                             NSLocalizedString(@"%@ is damaged, or isn't a PDF.", nil), @"OK", nil,
                              nil, [p lastPathComponent]);
           RELEASE (self);
           return nil;
@@ -319,9 +319,9 @@ PVAskPassword (NSString *name, BOOL wrong)
 
       if (rep == nil)
         {
-          NSRunAlertPanel (@"The picture couldn't be opened.",
-                           @"%@ is damaged, or is in a format Preview "
-                           @"can't read.", @"OK", nil, nil,
+          NSRunAlertPanel (NSLocalizedString(@"The picture couldn't be opened.", nil),
+                           NSLocalizedString(@"%@ is damaged, or is in a format Preview "
+                           @"can't read.", nil), @"OK", nil, nil,
                            [p lastPathComponent]);
           RELEASE (self);
           return nil;
@@ -504,7 +504,7 @@ static const double PVZooms[] = {
 - (void) updateZoom
 {
   if (isPDF && fit)
-    [toolbar setZoomText: @"Fit"];
+    [toolbar setZoomText: NSLocalizedString(@"Fit", nil)];
   else
     [toolbar setZoomText: [NSString stringWithFormat: @"%.0f%%",
                                     zoom * 100]];
@@ -857,17 +857,17 @@ static const double PVZooms[] = {
     data = [PVImage JPEG: data withExifOf: path];
   if (data == nil)
     {
-      NSRunAlertPanel (@"The picture couldn't be saved.",
-                       @"Preview can't write %@ pictures. Use Export to save "
-                       @"a copy in another format.", @"OK", nil, nil,
+      NSRunAlertPanel (NSLocalizedString(@"The picture couldn't be saved.", nil),
+                       NSLocalizedString(@"Preview can't write %@ pictures. Use Export to save "
+                       @"a copy in another format.", nil), @"OK", nil, nil,
                        [PVImage formatName: path]);
       return NO;
     }
   if (![data writeToFile: path atomically: YES])
     {
-      NSRunAlertPanel (@"The picture couldn't be saved.",
-                       @"%@ couldn't be written: you may not have "
-                       @"permission to change it.", @"OK", nil, nil,
+      NSRunAlertPanel (NSLocalizedString(@"The picture couldn't be saved.", nil),
+                       NSLocalizedString(@"%@ couldn't be written: you may not have "
+                       @"permission to change it.", nil), @"OK", nil, nil,
                        [path lastPathComponent]);
       return NO;
     }
@@ -891,11 +891,11 @@ static const double PVZooms[] = {
   if (isPDF || turned == 0)
     return YES;
   answer = NSRunAlertPanel ([NSString stringWithFormat:
-                                        @"Do you want to keep %@ turned?",
+                                        NSLocalizedString(@"Do you want to keep %@ turned?", nil),
                                       PVQuoted ([path lastPathComponent])],
-                            @"Preview saves it turned. If you don't save it, "
-                            @"it stays as it was.",
-                            @"Save", @"Don't Save", @"Cancel");
+                            NSLocalizedString(@"Preview saves it turned. If you don't save it, "
+                            @"it stays as it was.", nil),
+                            NSLocalizedString(@"Save", nil), NSLocalizedString(@"Don't Save", nil), NSLocalizedString(@"Cancel", nil));
   if (answer == NSAlertDefaultReturn)
     return [self saveTurned];
   if (answer == NSAlertAlternateReturn)
@@ -943,21 +943,21 @@ static const double PVZooms[] = {
 
       if ([query length] > 0)
         right = [matches count] == 0
-          ? [NSString stringWithFormat: @"No matches for %@",
+          ? [NSString stringWithFormat: NSLocalizedString(@"No matches for %@", nil),
                       PVQuoted (query)]
-          : [NSString stringWithFormat: @"%lu %@ for %@",
+          : [NSString stringWithFormat: NSLocalizedString(@"%lu %@ for %@", nil),
                       (unsigned long) [matches count],
                       [matches count] == 1 ? @"match" : @"matches",
                       PVQuoted (query)];
       [status setLeft: [NSArray arrayWithObjects:
                                   [NSString stringWithFormat:
-                                              @"Page %d of %d",
+                                              NSLocalizedString(@"Page %d of %d", nil),
                                             currentPage + 1, n],
                                 PVPaperDescription ([pdf unturnedSizeOfPage:
                                                            currentPage]),
                                 nil]
                 right: right];
-      [window setTitle: [NSString stringWithFormat: @"%@ — page %d of %d",
+      [window setTitle: [NSString stringWithFormat: NSLocalizedString(@"%@ — page %d of %d", nil),
                                   [path lastPathComponent],
                                   currentPage + 1, n]];
       [window setRepresentedFilename: path];
@@ -971,15 +971,15 @@ static const double PVZooms[] = {
     NSString *right;
 
     if (i == NSNotFound)
-      right = [NSString stringWithFormat: @"%lu in %@",
+      right = [NSString stringWithFormat: NSLocalizedString(@"%lu in %@", nil),
                         (unsigned long) [shown count], where];
     else
-      right = [NSString stringWithFormat: @"%lu of %lu in %@",
+      right = [NSString stringWithFormat: NSLocalizedString(@"%lu of %lu in %@", nil),
                         (unsigned long) i + 1, (unsigned long) [shown count],
                         where];
     [status setLeft: [NSArray arrayWithObjects:
                                 [NSString stringWithFormat:
-                                            @"%ld × %ld pixels",
+                                            NSLocalizedString(@"%ld × %ld pixels", nil),
                                           (long) [bitmap pixelsWide],
                                           (long) [bitmap pixelsHigh]],
                               [NSString stringWithFormat: @"%@ · %@",
@@ -1030,14 +1030,14 @@ static const double PVZooms[] = {
     {
       matchIndex = -1;
       [pdfCanvas setMatches: matches current: -1];
-      [toolbar setMatchText: [query length] > 0 ? @"0 of 0" : nil];
+      [toolbar setMatchText: [query length] > 0 ? NSLocalizedString(@"0 of 0", nil) : nil];
       return;
     }
   matchIndex = (i % (NSInteger) [matches count] + [matches count])
     % [matches count];
   [pdfCanvas setMatches: matches current: matchIndex];
   [pdfCanvas revealMatch: [matches objectAtIndex: matchIndex]];
-  [toolbar setMatchText: [NSString stringWithFormat: @"%ld of %lu",
+  [toolbar setMatchText: [NSString stringWithFormat: NSLocalizedString(@"%ld of %lu", nil),
                                    (long) matchIndex + 1,
                                    (unsigned long) [matches count]]];
 }
@@ -1214,7 +1214,7 @@ PVDateString (NSDate *d)
       {
         if ([c isEqual: @"/"] || [c length] == 0)
           continue;
-        [parts addObject: [c hasPrefix: @"~"] ? @"Home" : c];
+        [parts addObject: [c hasPrefix: @"~"] ? NSLocalizedString(@"Home", nil) : c];
       }
     where = [parts count] > 0 ? [parts componentsJoinedByString: @" › "]
       : @"/";
@@ -1225,16 +1225,16 @@ PVDateString (NSDate *d)
       NSSize s = [pdf unturnedSizeOfPage: currentPage];
       NSDate *made = [pdf creationDate];
 
-      ROW (@"Pages", ([NSString stringWithFormat: @"%d", [pdf pageCount]]));
-      ROW (@"Page size", PVPaperDescription (s));
-      ROW (@"Title", [pdf infoForKey: @"Title"]);
-      ROW (@"Author", [pdf infoForKey: @"Author"]);
-      ROW (@"Producer", [pdf infoForKey: @"Producer"]);
-      ROW (@"Created with", [pdf infoForKey: @"Creator"]);
+      ROW (NSLocalizedString(@"Pages", nil), ([NSString stringWithFormat: @"%d", [pdf pageCount]]));
+      ROW (NSLocalizedString(@"Page size", nil), PVPaperDescription (s));
+      ROW (NSLocalizedString(@"Title", nil), [pdf infoForKey: @"Title"]);
+      ROW (NSLocalizedString(@"Author", nil), [pdf infoForKey: @"Author"]);
+      ROW (NSLocalizedString(@"Producer", nil), [pdf infoForKey: @"Producer"]);
+      ROW (NSLocalizedString(@"Created with", nil), [pdf infoForKey: @"Creator"]);
       if (made != nil)
-        ROW (@"Created", PVDateString (made));
-      ROW (@"File size", [PVStyle sizeString: [a fileSize]]);
-      ROW (@"Format", @"PDF");
+        ROW (NSLocalizedString(@"Created", nil), PVDateString (made));
+      ROW (NSLocalizedString(@"File size", nil), [PVStyle sizeString: [a fileSize]]);
+      ROW (NSLocalizedString(@"Format", nil), @"PDF");
     }
   else
     {
@@ -1246,19 +1246,19 @@ PVDateString (NSDate *d)
          maker only when there's no model. */
       if (camera == nil)
         camera = [exif objectForKey: @"Make"];
-      ROW (@"Dimensions", ([NSString stringWithFormat: @"%ld × %ld pixels",
+      ROW (NSLocalizedString(@"Dimensions", nil), ([NSString stringWithFormat: NSLocalizedString(@"%ld × %ld pixels", nil),
                                      (long) [bitmap pixelsWide],
                                      (long) [bitmap pixelsHigh]]));
-      ROW (@"File size", [PVStyle sizeString: [a fileSize]]);
-      ROW (@"Format", [PVImage formatName: path]);
-      ROW (@"Colour", [PVImage colourDescription: bitmap]);
-      ROW (@"Resolution", ([NSString stringWithFormat:
-                                       @"%.0f pixels per inch", dpi]));
+      ROW (NSLocalizedString(@"File size", nil), [PVStyle sizeString: [a fileSize]]);
+      ROW (NSLocalizedString(@"Format", nil), [PVImage formatName: path]);
+      ROW (NSLocalizedString(@"Colour", nil), [PVImage colourDescription: bitmap]);
+      ROW (NSLocalizedString(@"Resolution", nil), ([NSString stringWithFormat:
+                                       NSLocalizedString(@"%.0f pixels per inch", nil), dpi]));
       if ([exif objectForKey: @"Taken"] != nil)
-        ROW (@"Taken", PVDateString ([exif objectForKey: @"Taken"]));
-      ROW (@"Camera", camera);
+        ROW (NSLocalizedString(@"Taken", nil), PVDateString ([exif objectForKey: @"Taken"]));
+      ROW (NSLocalizedString(@"Camera", nil), camera);
     }
-  ROW (@"Where", where);
+  ROW (NSLocalizedString(@"Where", nil), where);
 #undef ROW
   return rows;
 }
@@ -1301,7 +1301,7 @@ PVDateString (NSDate *d)
       [infoPanel setFrameTopLeftPoint: NSMakePoint (NSMinX (frame),
                                                     NSMaxY (frame))];
     }
-  [infoPanel setTitle: [NSString stringWithFormat: @"Info: %@",
+  [infoPanel setTitle: [NSString stringWithFormat: NSLocalizedString(@"Info: %@", nil),
                                  [path lastPathComponent]]];
   [infoPanel setBackgroundColor: [PVStyle window]];
   content = AUTORELEASE ([[NSView alloc]
@@ -1367,7 +1367,7 @@ PVDateString (NSDate *d)
          letter page. */
       rep = [pdf renderPage: currentPage dpi: 144];
       if ([pdf pageCount] > 1)
-        label = [NSString stringWithFormat: @"Page %d", currentPage + 1];
+        label = [NSString stringWithFormat: NSLocalizedString(@"Page %d", nil), currentPage + 1];
     }
   if (rep == nil)
     {
@@ -1425,7 +1425,7 @@ PVDateString (NSDate *d)
   SEL a = [item action];
 
   if (a == @selector(toggleSidebar:))
-    [item setTitle: sidebarShown ? @"Hide Sidebar" : @"Show Sidebar"];
+    [item setTitle: sidebarShown ? NSLocalizedString(@"Hide Sidebar", nil) : NSLocalizedString(@"Show Sidebar", nil)];
   if (a == @selector(saveDocument:))
     return !isPDF && turned != 0;
   if (a == @selector(findNext:) || a == @selector(findPrevious:))

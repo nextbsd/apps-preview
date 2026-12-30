@@ -368,13 +368,13 @@ PVPaperDescription (NSSize p)
         double a = p.width, b = p.height;
 
         if (papers[i].metric)
-          return [NSString stringWithFormat: @"%@ · %.0f × %.0f mm", name,
+          return [NSString stringWithFormat: NSLocalizedString(@"%@ · %.0f × %.0f mm", nil), name,
                            a / 72 * 25.4, b / 72 * 25.4];
-        return [NSString stringWithFormat: @"%@ · %g × %g in", name,
+        return [NSString stringWithFormat: NSLocalizedString(@"%@ · %g × %g in", nil), name,
                          round (a / 72 * 100) / 100,
                          round (b / 72 * 100) / 100];
       }
-  return [NSString stringWithFormat: @"%g × %g in",
+  return [NSString stringWithFormat: NSLocalizedString(@"%g × %g in", nil),
                    round (p.width / 72 * 100) / 100,
                    round (p.height / 72 * 100) / 100];
 }

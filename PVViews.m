@@ -50,7 +50,7 @@ PVShadow (NSRect r, NSColor *behind)
                                             - PVSearchWidth, 7,
                                             PVSearchWidth, PVButtonHeight)];
       [search setAutoresizingMask: NSViewMinXMargin];
-      [[search cell] setPlaceholderString: @"Search"];
+      [[search cell] setPlaceholderString: NSLocalizedString(@"Search", nil)];
       [search setTarget: self];
       [search setAction: @selector(searchAction:)];
       [search setDelegate: (id) self];
@@ -988,7 +988,7 @@ PVDragScroll (NSView *view, NSEvent *event)
   if (s == nil)
     return nil;
   menu = AUTORELEASE ([[NSMenu alloc] initWithTitle: @""]);
-  item = [menu addItemWithTitle: @"Copy" action: @selector(copy:)
+  item = [menu addItemWithTitle: NSLocalizedString(@"Copy", nil) action: @selector(copy:)
                   keyEquivalent: @"c"];
   [item setTarget: self];
   s = [[s componentsSeparatedByCharactersInSet:
@@ -997,7 +997,7 @@ PVDragScroll (NSView *view, NSEvent *event)
   if ([s length] > 24)
     s = [[s substringToIndex: 23] stringByAppendingString: @"…"];
   item = [menu addItemWithTitle: [NSString stringWithFormat:
-                                             @"Search for “%@”", s]
+                                             NSLocalizedString(@"Search for “%@”", nil), s]
                          action: @selector(searchForSelection:)
                   keyEquivalent: @""];
   [item setTarget: self];

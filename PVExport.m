@@ -62,12 +62,12 @@ PVText (NSRect frame, NSString *s, NSColor *color, NSTextAlignment align)
   float q = [qualitySlider floatValue];
 
   if (q < 0.35)
-    return @"Low";
+    return NSLocalizedString(@"Low", nil);
   if (q < 0.65)
-    return @"Medium";
+    return NSLocalizedString(@"Medium", nil);
   if (q < 0.9)
-    return @"High";
-  return @"Best";
+    return NSLocalizedString(@"High", nil);
+  return NSLocalizedString(@"Best", nil);
 }
 
 /* The bytes that would be saved. */
@@ -89,18 +89,18 @@ PVText (NSRect frame, NSString *s, NSColor *color, NSTextAlignment align)
   long long n = [d length];
 
   if (d == nil)
-    [estimate setStringValue: @"This can't be saved in that format."];
+    [estimate setStringValue: NSLocalizedString(@"This can't be saved in that format.", nil)];
   else if ([self copiesPDF])
     [estimate setStringValue: [PVStyle sizeString: n]];
   else
     {
       NSString *s = n < 1000 * 1000
-        ? [NSString stringWithFormat: @"About %@", [PVStyle sizeString: n]]
-        : [NSString stringWithFormat: @"About %.1f MB", n / 1e6];
+        ? [NSString stringWithFormat: NSLocalizedString(@"About %@", nil), [PVStyle sizeString: n]]
+        : [NSString stringWithFormat: NSLocalizedString(@"About %.1f MB", nil), n / 1e6];
 
       /* A PDF's page as a picture: say which. */
       if (pdfPath != nil && pageLabel != nil)
-        s = [NSString stringWithFormat: @"%@, %@ only", s,
+        s = [NSString stringWithFormat: NSLocalizedString(@"%@, %@ only", nil), s,
                       [pageLabel lowercaseString]];
       [estimate setStringValue: s];
     }
@@ -127,10 +127,10 @@ PVText (NSRect frame, NSString *s, NSColor *color, NSTextAlignment align)
                    [name stringByAppendingPathExtension: ext]]
              stringByStandardizingPath]
             isEqual: [sourcePath stringByStandardizingPath]])
-        name = [name stringByAppendingString: @" copy"];
+        name = [name stringByAppendingString: NSLocalizedString(@" copy", nil)];
       [nameField setStringValue: [name stringByAppendingPathExtension: ext]];
     }
-  [estimate setStringValue: @"Working out the size…"];
+  [estimate setStringValue: NSLocalizedString(@"Working out the size…", nil)];
   [NSObject cancelPreviousPerformRequestsWithTarget: self
                                            selector: @selector(updateEstimate)
                                              object: nil];
@@ -151,7 +151,7 @@ PVText (NSRect frame, NSString *s, NSColor *color, NSTextAlignment align)
 
       [open setCanChooseDirectories: YES];
       [open setCanChooseFiles: NO];
-      [open setTitle: @"Where"];
+      [open setTitle: NSLocalizedString(@"Where", nil)];
       if ([open runModalForDirectory: [folders objectAtIndex: 0] file: nil
                                types: nil] == NSOKButton)
         {
@@ -219,14 +219,14 @@ PVText (NSRect frame, NSString *s, NSColor *color, NSTextAlignment align)
                       styleMask: NSTitledWindowMask
                         backing: NSBackingStoreBuffered
                           defer: NO];
-  [panel setTitle: @"Export"];
+  [panel setTitle: NSLocalizedString(@"Export", nil)];
   [panel setBackgroundColor: [PVStyle window]];
   content = [panel contentView];
 
   y = height - PVTopMargin - 20;
   {
     NSTextField *title = PVText (NSMakeRect (PVSideMargin, y, 300, 20),
-                                 @"Export",
+                                 NSLocalizedString(@"Export", nil),
                                  [PVStyle text], NSLeftTextAlignment);
 
     [title setFont: [PVStyle fontOfSize: 14 bold: YES]];
@@ -234,14 +234,14 @@ PVText (NSRect frame, NSString *s, NSColor *color, NSTextAlignment align)
   }
 
   y -= PVGroupGap + PVFieldHeight;
-  [self addRow: @"Save as" y: y to: content];
+  [self addRow: NSLocalizedString(@"Save as", nil) y: y to: content];
   nameField = AUTORELEASE ([[NSTextField alloc]
                              initWithFrame: NSMakeRect (x, y, w,
                                                         PVFieldHeight)]);
   [content addSubview: nameField];
 
   y -= PVStackGap + PVFieldHeight;
-  [self addRow: @"Where" y: y to: content];
+  [self addRow: NSLocalizedString(@"Where", nil) y: y to: content];
   wherePopup = [self popup: NSMakeRect (x, y, w, PVFieldHeight)];
   [wherePopup setAction: @selector(whereChanged:)];
   folders = [[NSMutableArray alloc] init];
@@ -255,11 +255,11 @@ PVText (NSRect frame, NSString *s, NSColor *color, NSTextAlignment align)
       [folders addObject: p];
       [wherePopup addItemWithTitle: [p lastPathComponent]];
     }
-  [wherePopup addItemWithTitle: @"Other…"];
+  [wherePopup addItemWithTitle: NSLocalizedString(@"Other…", nil)];
   [content addSubview: wherePopup];
 
   y -= PVStackGap + PVFieldHeight;
-  [self addRow: @"Format" y: y to: content];
+  [self addRow: NSLocalizedString(@"Format", nil) y: y to: content];
   formatPopup = [self popup: NSMakeRect (x, y, w, PVFieldHeight)];
   [formatPopup addItemWithTitle: @"PNG"];
   [[formatPopup lastItem] setTag: PVFormatPNG];
@@ -273,7 +273,7 @@ PVText (NSRect frame, NSString *s, NSColor *color, NSTextAlignment align)
 
   y -= PVStackGap + PVFieldHeight;
   qualityTitle = PVText (NSMakeRect (PVSideMargin, y + 2, PVLabelWidth, 18),
-                         @"Quality",
+                         NSLocalizedString(@"Quality", nil),
                          [PVStyle dim], NSRightTextAlignment);
   [content addSubview: qualityTitle];
   qualitySlider = AUTORELEASE ([[NSSlider alloc]
@@ -291,14 +291,14 @@ PVText (NSRect frame, NSString *s, NSColor *color, NSTextAlignment align)
   [content addSubview: qualityLabel];
 
   y -= PVStackGap + PVFieldHeight;
-  [self addRow: @"Size" y: y to: content];
+  [self addRow: NSLocalizedString(@"Size", nil) y: y to: content];
   sizePopup = [self popup: NSMakeRect (x, y, w, PVFieldHeight)];
   [sizePopup addItemWithTitle:
-               [NSString stringWithFormat: @"Full size: %ld × %ld",
+               [NSString stringWithFormat: NSLocalizedString(@"Full size: %ld × %ld", nil),
                          (long) [bitmap pixelsWide],
                          (long) [bitmap pixelsHigh]]];
   [sizePopup addItemWithTitle:
-               [NSString stringWithFormat: @"Half size: %d × %d",
+               [NSString stringWithFormat: NSLocalizedString(@"Half size: %d × %d", nil),
                          halfW, halfH]];
   [content addSubview: sizePopup];
 
@@ -314,7 +314,7 @@ PVText (NSRect frame, NSString *s, NSColor *color, NSTextAlignment align)
                                                      PVBottomMargin,
                                                      PVPushWidth,
                                                      PVPushHeight)]);
-  [button setTitle: @"Export"];
+  [button setTitle: NSLocalizedString(@"Export", nil)];
   [button setTarget: self];
   [button setAction: @selector(export:)];
   [button setKeyEquivalent: @"\r"];
@@ -326,7 +326,7 @@ PVText (NSRect frame, NSString *s, NSColor *color, NSTextAlignment align)
                                                      PVBottomMargin,
                                                      PVPushWidth,
                                                      PVPushHeight)]);
-  [button setTitle: @"Cancel"];
+  [button setTitle: NSLocalizedString(@"Cancel", nil)];
   [button setTarget: self];
   [button setAction: @selector(cancel:)];
   [button setKeyEquivalent: @"\e"];
@@ -357,8 +357,8 @@ PVText (NSRect frame, NSString *s, NSColor *color, NSTextAlignment align)
 
   if ([name length] == 0 || [name rangeOfString: @"/"].location != NSNotFound)
     {
-      NSRunAlertPanel (@"Give the copy a name.",
-                       @"A name can't be empty or have a slash in it.",
+      NSRunAlertPanel (NSLocalizedString(@"Give the copy a name.", nil),
+                       NSLocalizedString(@"A name can't be empty or have a slash in it.", nil),
                        @"OK", nil, nil);
       return NO;
     }
@@ -366,24 +366,24 @@ PVText (NSRect frame, NSString *s, NSColor *color, NSTextAlignment align)
   if (pdfPath != nil && [[to stringByStandardizingPath]
                           isEqual: [pdfPath stringByStandardizingPath]])
     {
-      NSRunAlertPanel (@"That's the PDF itself.",
-                       @"Choose another name or place for the copy.",
+      NSRunAlertPanel (NSLocalizedString(@"That's the PDF itself.", nil),
+                       NSLocalizedString(@"Choose another name or place for the copy.", nil),
                        @"OK", nil, nil);
       return NO;
     }
   if ([[NSFileManager defaultManager] fileExistsAtPath: to]
       && NSRunAlertPanel ([NSString stringWithFormat:
-                                      @"“%@” already exists. Do you want to "
-                                    @"replace it?", name],
-                          @"The file in %@ will be replaced.", @"Replace",
-                          @"Cancel", nil, [dir lastPathComponent])
+                                      NSLocalizedString(@"“%@” already exists. Do you want to "
+                                    @"replace it?", nil), name],
+                          NSLocalizedString(@"The file in %@ will be replaced.", nil), NSLocalizedString(@"Replace", nil),
+                          NSLocalizedString(@"Cancel", nil), nil, [dir lastPathComponent])
            != NSAlertDefaultReturn)
     return NO;
   data = [self data];
   if (data == nil || ![data writeToFile: to atomically: YES])
     {
-      NSRunAlertPanel (@"The copy couldn't be saved.",
-                       @"%@ couldn't be written in %@.", @"OK", nil, nil,
+      NSRunAlertPanel (NSLocalizedString(@"The copy couldn't be saved.", nil),
+                       NSLocalizedString(@"%@ couldn't be written in %@.", nil), @"OK", nil, nil,
                        name, [dir lastPathComponent]);
       return NO;
     }

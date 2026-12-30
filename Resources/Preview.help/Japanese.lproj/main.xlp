@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Preview Help, in Japanese: same ids and links as ../main.xlp. -->
+<document>
+<header>
+  <title>プレビュー ヘルプ</title>
+</header>
+
+<chapter id="pictures" name="イメージを見る" keywords="image photo zoom rotate slideshow sidebar イメージ 画像 写真 拡大 縮小 回転 スライドショー サイドバー">
+<p>イメージは、ファイルビューアから開くか、<b>ファイル › 開く...</b> で開きます。同じフォルダのほかのイメージはサイドバーに縦に並びます。クリックするか、<kbd>↑</kbd> と <kbd>↓</kbd> を押して順に見られます。検索欄に入力すると、名前が一致するものだけが並びます。</p>
+
+<aside>
+  <h2>キーボードで</h2>
+  <table>
+    <tr><td><kbd>⌘+</kbd> <kbd>⌘-</kbd></td><td>拡大、縮小</td></tr>
+    <tr><td><kbd>⌘0</kbd></td><td>ウインドウに合わせる</td></tr>
+    <tr><td><kbd>⌘1</kbd></td><td>実際のサイズ</td></tr>
+    <tr><td><kbd>⌘L</kbd> <kbd>⌘R</kbd></td><td>左に回転、右に回転</td></tr>
+    <tr><td><kbd>⌘I</kbd></td><td>情報を見る</td></tr>
+    <tr><td><kbd>⌥⌘S</kbd></td><td>サイドバーを隠す、表示</td></tr>
+    <tr><td><kbd>⇧⌘F</kbd></td><td>スライドショー</td></tr>
+    <tr><td><kbd>⌘P</kbd></td><td>プリント</td></tr>
+  </table>
+  <related>
+    <ref id="trouble">うまくいかないとき</ref>
+  </related>
+</aside>
+
+<img src="preview-window.png" width="560"/>
+
+<p><b>回転</b>で、イメージを 90 度回します。<kbd>⌘S</kbd> で回したまま保存します。保存しないまま閉じたり別のイメージに移ったりするときは、保存するかどうかを尋ねます。</p>
+
+<p><b>ファイル › 情報を見る</b>で、イメージの大きさ、形式、色が表示されます。写真なら、撮影日時と使ったカメラも表示されます。<kbd>⌘C</kbd> でイメージをコピーします。</p>
+
+<p><b>スライドショー</b> <kbd>⇧⌘F</kbd> では、フォルダのイメージを全画面で、数秒ごとに 1 枚ずつ表示します。<kbd>←</kbd> と <kbd>→</kbd> で前後に移り、<kbd>Space</kbd> で一時停止、<kbd>Esc</kbd> で終わります。</p>
+
+<p><b>ファイル › プリント...</b> <kbd>⌘P</kbd> で、イメージや PDF をプリントします。</p>
+</chapter>
+
+<chapter id="pdf" name="PDF を読む" keywords="pdf search find copy text select pages 検索 コピー テキスト 選択 ページ">
+<p>PDF のページはサイドバーに縦に並びます。クリックするとそのページに移動します。ページはどこまで拡大してもくっきり表示されます。</p>
+
+<p><b>検索</b>するには、<kbd>⌘F</kbd> を押すか検索欄をクリックして入力します。一致するところがすべてページ上に印され、ステータスバーにその数が表示されます。欄の横の矢印か、<kbd>⌘G</kbd> と <kbd>⇧⌘G</kbd> で、次々に移動します。</p>
+
+<p><b>テキストをコピー</b>するには、その上をドラッグしてから <kbd>⌘C</kbd> を押すか、右ボタンでクリックして<b>コピー</b>を選びます。同じメニューの<b>「...」を検索</b>で、選択した文字を検索します。</p>
+
+<p><b>回転</b>は、読んでいる間だけページを回します。PDF 自体は変わりません。<b>ファイル › 情報を見る</b>で、ページ数、ページの大きさ、タイトル、作成者、作成ソフトが表示されます。</p>
+</chapter>
+
+<chapter id="export" name="コピーを保存する" keywords="export save png jpeg tiff pdf size 書き出す 保存 サイズ 品質">
+<p><b>ファイル › 書き出す...</b> <kbd>⌘E</kbd> で、コピーを PNG、JPEG、TIFF、PDF で、原寸か半分の大きさで保存します。JPEG では、<b>品質</b>のスライダでファイルの大きさと細かさの兼ね合いを決めます。保存する前に、コピーの大きさが表示されます。</p>
+
+<p>PDF の場合、PNG、JPEG、TIFF では表示しているページをイメージとして保存し、PDF では書類全体を保存します。</p>
+</chapter>
+
+<chapter id="trouble" name="うまくいかないとき" keywords="problem error can't open password locked damaged save permission 問題 エラー 開けない パスワード ロック 壊れた 保存 アクセス権">
+<ul>
+  <li><b>「プレビューではこのファイルを開けません」</b>: イメージでも PDF でもありません。</li>
+  <li><b>「イメージを開けませんでした」</b>または<b>「PDF を開けませんでした」</b>: ファイルが壊れているか、プレビューが読めない形式です。</li>
+  <li><b>「この PDF はパスワードでロックされています」</b>: プレビューは、パスワードが必要な PDF を開けません。</li>
+  <li>回転したあとの<b>「イメージを保存できませんでした」</b>: プレビューはすべての形式に書き込めるわけではありません。また、ファイルを変更するアクセス権がない可能性もあります。<b>ファイル › 書き出す...</b> で、回したコピーを別の場所に保存してください。</li>
+  <li>書き出すときの<b>「コピーを保存できませんでした」</b>: 書き込める別の場所を選んでください。PDF を PDF として自分自身に上書きして書き出すことはできません。コピーには別の名前か場所を指定してください。</li>
+</ul>
+</chapter>
+</document>

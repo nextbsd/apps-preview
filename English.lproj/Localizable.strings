@@ -1,0 +1,395 @@
+/* PVController.m:79 */
+"Clear Menu" = "Clear Menu";
+
+/* PVController.m:101 */
+"Preview" = "Preview";
+
+/* PVController.m:105 */
+"About Preview" = "About Preview";
+
+/* PVController.m:108 */
+"File" = "File";
+
+/* PVController.m:109 */
+"Open…" = "Open…";
+
+/* PVController.m:110 */
+"Open Recent" = "Open Recent";
+
+/* PVController.m:113, PVController.m:154 */
+"Close" = "Close";
+
+/* PVController.m:114, PVViewer.m:898 */
+"Save" = "Save";
+
+/* PVController.m:115 */
+"Export…" = "Export…";
+
+/* PVController.m:117 */
+"Print…" = "Print…";
+
+/* PVController.m:119 */
+"Get Info" = "Get Info";
+
+/* PVController.m:121 */
+"Edit" = "Edit";
+
+/* PVController.m:122 */
+"Cut" = "Cut";
+
+/* PVController.m:123, PVViews.m:991 */
+"Copy" = "Copy";
+
+/* PVController.m:124 */
+"Paste" = "Paste";
+
+/* PVController.m:125 */
+"Select All" = "Select All";
+
+/* PVController.m:127 */
+"Find…" = "Find…";
+
+/* PVController.m:128 */
+"Find Next" = "Find Next";
+
+/* PVController.m:129 */
+"Find Previous" = "Find Previous";
+
+/* PVController.m:131 */
+"View" = "View";
+
+/* PVController.m:132, PVViewer.m:1428 */
+"Hide Sidebar" = "Hide Sidebar";
+
+/* PVController.m:135 */
+"Zoom In" = "Zoom In";
+
+/* PVController.m:136 */
+"Zoom Out" = "Zoom Out";
+
+/* PVController.m:137 */
+"Zoom to Fit" = "Zoom to Fit";
+
+/* PVController.m:138 */
+"Actual Size" = "Actual Size";
+
+/* PVController.m:140 */
+"Slideshow" = "Slideshow";
+
+/* PVController.m:142 */
+"Go" = "Go";
+
+/* PVController.m:143 */
+"Previous" = "Previous";
+
+/* PVController.m:144 */
+"Next" = "Next";
+
+/* PVController.m:145 */
+"First" = "First";
+
+/* PVController.m:146 */
+"Last" = "Last";
+
+/* PVController.m:148 */
+"Tools" = "Tools";
+
+/* PVController.m:149 */
+"Rotate Left" = "Rotate Left";
+
+/* PVController.m:150 */
+"Rotate Right" = "Rotate Right";
+
+/* PVController.m:152 */
+"Window" = "Window";
+
+/* PVController.m:153 */
+"Minimize" = "Minimize";
+
+/* PVController.m:157 */
+"Help" = "Help";
+
+/* PVController.m:158 */
+"Preview Help" = "Preview Help";
+
+/* PVController.m:160 */
+"Hide" = "Hide";
+
+/* PVController.m:161 */
+"Quit" = "Quit";
+
+/* PVController.m:185 */
+"Preview can't open this file." = "Preview can't open this file.";
+
+/* PVController.m:186 */
+"%@ isn't a picture or a PDF." = "%@ isn't a picture or a PDF.";
+
+/* PVController.m:195 */
+"The file couldn't be opened." = "The file couldn't be opened.";
+
+/* PVController.m:222, PVController.m:370, PVViewer.m:224 */
+"Open" = "Open";
+
+/* PVExport.m:65 */
+"Low" = "Low";
+
+/* PVExport.m:67 */
+"Medium" = "Medium";
+
+/* PVExport.m:69 */
+"High" = "High";
+
+/* PVExport.m:70 */
+"Best" = "Best";
+
+/* PVExport.m:92 */
+"This can't be saved in that format." = "This can't be saved in that format.";
+
+/* PVExport.m:98 */
+"About %@" = "About %@";
+
+/* PVExport.m:99 */
+"About %.1f MB" = "About %.1f MB";
+
+/* PVExport.m:103 */
+"%@, %@ only" = "%@, %@ only";
+
+/* PVExport.m:130 */
+" copy" = " copy";
+
+/* PVExport.m:133 */
+"Working out the size…" = "Working out the size…";
+
+/* PVExport.m:154, PVExport.m:244, PVViewer.m:1261 */
+"Where" = "Where";
+
+/* PVExport.m:222, PVExport.m:229, PVExport.m:317 */
+"Export" = "Export";
+
+/* PVExport.m:237 */
+"Save as" = "Save as";
+
+/* PVExport.m:258 */
+"Other…" = "Other…";
+
+/* PVExport.m:262, PVViewer.m:1237, PVViewer.m:1253 */
+"Format" = "Format";
+
+/* PVExport.m:276 */
+"Quality" = "Quality";
+
+/* PVExport.m:294 */
+"Size" = "Size";
+
+/* PVExport.m:297 */
+"Full size: %ld × %ld" = "Full size: %ld × %ld";
+
+/* PVExport.m:301 */
+"Half size: %d × %d" = "Half size: %d × %d";
+
+/* PVExport.m:329, PVExport.m:379, PVViewer.m:228, PVViewer.m:898 */
+"Cancel" = "Cancel";
+
+/* PVExport.m:360 */
+"Give the copy a name." = "Give the copy a name.";
+
+/* PVExport.m:361 */
+"A name can't be empty or have a slash in it." = "A name can't be empty or have a slash in it.";
+
+/* PVExport.m:369 */
+"That's the PDF itself." = "That's the PDF itself.";
+
+/* PVExport.m:370 */
+"Choose another name or place for the copy." = "Choose another name or place for the copy.";
+
+/* PVExport.m:376 */
+"“%@” already exists. Do you want to replace it?" = "“%@” already exists. Do you want to replace it?";
+
+/* PVExport.m:378 */
+"The file in %@ will be replaced." = "The file in %@ will be replaced.";
+
+/* PVExport.m:378 */
+"Replace" = "Replace";
+
+/* PVExport.m:385 */
+"The copy couldn't be saved." = "The copy couldn't be saved.";
+
+/* PVExport.m:386 */
+"%@ couldn't be written in %@." = "%@ couldn't be written in %@.";
+
+/* PVImage.m:301 */
+"Grey" = "Grey";
+
+/* PVImage.m:307 */
+" with transparency" = " with transparency";
+
+/* PVImage.m:309 */
+", 16 bits a channel" = ", 16 bits a channel";
+
+/* PVPDFDocument.m:371 */
+"%@ · %.0f × %.0f mm" = "%@ · %.0f × %.0f mm";
+
+/* PVPDFDocument.m:373 */
+"%@ · %g × %g in" = "%@ · %g × %g in";
+
+/* PVPDFDocument.m:377 */
+"%g × %g in" = "%g × %g in";
+
+/* PVSlideshow.m:258 */
+"Paused: Space plays on" = "Paused: Space plays on";
+
+/* PVSlideshow.m:258 */
+"Playing" = "Playing";
+
+/* PVSlideshow.m:283 */
+"← → to go back and on · Space pauses · Esc ends" = "← → to go back and on · Space pauses · Esc ends";
+
+/* PVStyle.m:279 */
+"Zero KB" = "Zero KB";
+
+/* PVStyle.m:281 */
+"%lld KB" = "%lld KB";
+
+/* PVStyle.m:284 */
+"%.1f MB" = "%.1f MB";
+
+/* PVStyle.m:285 */
+"%.2f GB" = "%.2f GB";
+
+/* PVViewer.m:207 */
+"Locked PDF" = "Locked PDF";
+
+/* PVViewer.m:220 */
+"“%@” is locked with a password." = "“%@” is locked with a password.";
+
+/* PVViewer.m:221 */
+"That password didn't open it. Try again:" = "That password didn't open it. Try again:";
+
+/* PVViewer.m:222 */
+"Enter the password to open it:" = "Enter the password to open it:";
+
+/* PVViewer.m:295 */
+"This PDF is locked with a password." = "This PDF is locked with a password.";
+
+/* PVViewer.m:296 */
+"Preview can't open %@: it needs a password." = "Preview can't open %@: it needs a password.";
+
+/* PVViewer.m:299 */
+"The PDF couldn't be opened." = "The PDF couldn't be opened.";
+
+/* PVViewer.m:300 */
+"%@ is damaged, or isn't a PDF." = "%@ is damaged, or isn't a PDF.";
+
+/* PVViewer.m:322 */
+"The picture couldn't be opened." = "The picture couldn't be opened.";
+
+/* PVViewer.m:323 */
+"%@ is damaged, or is in a format Preview can't read." = "%@ is damaged, or is in a format Preview can't read.";
+
+/* PVViewer.m:507 */
+"Fit" = "Fit";
+
+/* PVViewer.m:860, PVViewer.m:868 */
+"The picture couldn't be saved." = "The picture couldn't be saved.";
+
+/* PVViewer.m:861 */
+"Preview can't write %@ pictures. Use Export to save a copy in another format." = "Preview can't write %@ pictures. Use Export to save a copy in another format.";
+
+/* PVViewer.m:869 */
+"%@ couldn't be written: you may not have permission to change it." = "%@ couldn't be written: you may not have permission to change it.";
+
+/* PVViewer.m:894 */
+"Do you want to keep %@ turned?" = "Do you want to keep %@ turned?";
+
+/* PVViewer.m:896 */
+"Preview saves it turned. If you don't save it, it stays as it was." = "Preview saves it turned. If you don't save it, it stays as it was.";
+
+/* PVViewer.m:898 */
+"Don't Save" = "Don't Save";
+
+/* PVViewer.m:946 */
+"No matches for %@" = "No matches for %@";
+
+/* PVViewer.m:948 */
+"%lu %@ for %@" = "%lu %@ for %@";
+
+/* PVViewer.m:954 */
+"Page %d of %d" = "Page %d of %d";
+
+/* PVViewer.m:960 */
+"%@ — page %d of %d" = "%@ — page %d of %d";
+
+/* PVViewer.m:974 */
+"%lu in %@" = "%lu in %@";
+
+/* PVViewer.m:977 */
+"%lu of %lu in %@" = "%lu of %lu in %@";
+
+/* PVViewer.m:982, PVViewer.m:1249 */
+"%ld × %ld pixels" = "%ld × %ld pixels";
+
+/* PVViewer.m:1033 */
+"0 of 0" = "0 of 0";
+
+/* PVViewer.m:1040 */
+"%ld of %lu" = "%ld of %lu";
+
+/* PVViewer.m:1217 */
+"Home" = "Home";
+
+/* PVViewer.m:1228 */
+"Pages" = "Pages";
+
+/* PVViewer.m:1229 */
+"Page size" = "Page size";
+
+/* PVViewer.m:1230 */
+"Title" = "Title";
+
+/* PVViewer.m:1231 */
+"Author" = "Author";
+
+/* PVViewer.m:1232 */
+"Producer" = "Producer";
+
+/* PVViewer.m:1233 */
+"Created with" = "Created with";
+
+/* PVViewer.m:1235 */
+"Created" = "Created";
+
+/* PVViewer.m:1236, PVViewer.m:1252 */
+"File size" = "File size";
+
+/* PVViewer.m:1249 */
+"Dimensions" = "Dimensions";
+
+/* PVViewer.m:1254 */
+"Colour" = "Colour";
+
+/* PVViewer.m:1255 */
+"Resolution" = "Resolution";
+
+/* PVViewer.m:1256 */
+"%.0f pixels per inch" = "%.0f pixels per inch";
+
+/* PVViewer.m:1258 */
+"Taken" = "Taken";
+
+/* PVViewer.m:1259 */
+"Camera" = "Camera";
+
+/* PVViewer.m:1304 */
+"Info: %@" = "Info: %@";
+
+/* PVViewer.m:1370 */
+"Page %d" = "Page %d";
+
+/* PVViewer.m:1428 */
+"Show Sidebar" = "Show Sidebar";
+
+/* PVViews.m:53 */
+"Search" = "Search";
+
+/* PVViews.m:1000 */
+"Search for “%@”" = "Search for “%@”";

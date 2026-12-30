@@ -298,15 +298,15 @@ PVOpaqueRGB (NSBitmapImageRep *rep)
       || [space isEqual: NSDeviceWhiteColorSpace]
       || [space isEqual: NSDeviceBlackColorSpace]
       || [space isEqual: NSCalibratedBlackColorSpace])
-    s = @"Grey";
+    s = NSLocalizedString(@"Grey", nil);
   else if ([space isEqual: NSDeviceCMYKColorSpace])
     s = @"CMYK";
   else
     s = @"RGB";
   if ([rep hasAlpha])
-    s = [s stringByAppendingString: @" with transparency"];
+    s = [s stringByAppendingString: NSLocalizedString(@" with transparency", nil)];
   if ([rep bitsPerSample] == 16)
-    s = [s stringByAppendingString: @", 16 bits a channel"];
+    s = [s stringByAppendingString: NSLocalizedString(@", 16 bits a channel", nil)];
   return s;
 }
 

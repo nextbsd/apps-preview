@@ -76,7 +76,7 @@ PVSubmenu (NSMenu *menu, NSString *title)
     }
   if ([recent count] > 0)
     [recentMenu addItem: [NSMenuItem separatorItem]];
-  item = [recentMenu addItemWithTitle: @"Clear Menu"
+  item = [recentMenu addItemWithTitle: NSLocalizedString(@"Clear Menu", nil)
                                action: @selector(clearRecent:)
                         keyEquivalent: @""];
   [item setTarget: self];
@@ -98,67 +98,67 @@ PVSubmenu (NSMenu *menu, NSString *title)
 
 - (void) makeMenu
 {
-  NSMenu *menu = AUTORELEASE ([[NSMenu alloc] initWithTitle: @"Preview"]);
+  NSMenu *menu = AUTORELEASE ([[NSMenu alloc] initWithTitle: NSLocalizedString(@"Preview", nil)]);
   NSMenu *file, *edit, *view, *go, *tools, *windows, *help;
   unsigned int cmd = NSCommandKeyMask;
 
-  PVAddItem (menu, @"About Preview", @selector(orderFrontStandardInfoPanel:),
+  PVAddItem (menu, NSLocalizedString(@"About Preview", nil), @selector(orderFrontStandardInfoPanel:),
              @"", 0);
 
-  file = PVSubmenu (menu, @"File");
-  PVAddItem (file, @"Open…", @selector(openDocument:), @"o", 0);
-  recentMenu = RETAIN (PVSubmenu (file, @"Open Recent"));
+  file = PVSubmenu (menu, NSLocalizedString(@"File", nil));
+  PVAddItem (file, NSLocalizedString(@"Open…", nil), @selector(openDocument:), @"o", 0);
+  recentMenu = RETAIN (PVSubmenu (file, NSLocalizedString(@"Open Recent", nil)));
   [self rebuildRecent];
   [file addItem: [NSMenuItem separatorItem]];
-  PVAddItem (file, @"Close", @selector(performClose:), @"w", 0);
-  PVAddItem (file, @"Save", @selector(saveDocument:), @"s", 0);
-  PVAddItem (file, @"Export…", @selector(exportDocument:), @"e", 0);
+  PVAddItem (file, NSLocalizedString(@"Close", nil), @selector(performClose:), @"w", 0);
+  PVAddItem (file, NSLocalizedString(@"Save", nil), @selector(saveDocument:), @"s", 0);
+  PVAddItem (file, NSLocalizedString(@"Export…", nil), @selector(exportDocument:), @"e", 0);
   [file addItem: [NSMenuItem separatorItem]];
-  PVAddItem (file, @"Print…", @selector(printDocument:), @"p", 0);
+  PVAddItem (file, NSLocalizedString(@"Print…", nil), @selector(printDocument:), @"p", 0);
   [file addItem: [NSMenuItem separatorItem]];
-  PVAddItem (file, @"Get Info", @selector(showInfo:), @"i", 0);
+  PVAddItem (file, NSLocalizedString(@"Get Info", nil), @selector(showInfo:), @"i", 0);
 
-  edit = PVSubmenu (menu, @"Edit");
-  PVAddItem (edit, @"Cut", @selector(cut:), @"x", 0);
-  PVAddItem (edit, @"Copy", @selector(copy:), @"c", 0);
-  PVAddItem (edit, @"Paste", @selector(paste:), @"v", 0);
-  PVAddItem (edit, @"Select All", @selector(selectAll:), @"a", 0);
+  edit = PVSubmenu (menu, NSLocalizedString(@"Edit", nil));
+  PVAddItem (edit, NSLocalizedString(@"Cut", nil), @selector(cut:), @"x", 0);
+  PVAddItem (edit, NSLocalizedString(@"Copy", nil), @selector(copy:), @"c", 0);
+  PVAddItem (edit, NSLocalizedString(@"Paste", nil), @selector(paste:), @"v", 0);
+  PVAddItem (edit, NSLocalizedString(@"Select All", nil), @selector(selectAll:), @"a", 0);
   [edit addItem: [NSMenuItem separatorItem]];
-  PVAddItem (edit, @"Find…", @selector(find:), @"f", 0);
-  PVAddItem (edit, @"Find Next", @selector(findNext:), @"g", 0);
-  PVAddItem (edit, @"Find Previous", @selector(findPrevious:), @"G", 0);
+  PVAddItem (edit, NSLocalizedString(@"Find…", nil), @selector(find:), @"f", 0);
+  PVAddItem (edit, NSLocalizedString(@"Find Next", nil), @selector(findNext:), @"g", 0);
+  PVAddItem (edit, NSLocalizedString(@"Find Previous", nil), @selector(findPrevious:), @"G", 0);
 
-  view = PVSubmenu (menu, @"View");
-  PVAddItem (view, @"Hide Sidebar", @selector(toggleSidebar:), @"s",
+  view = PVSubmenu (menu, NSLocalizedString(@"View", nil));
+  PVAddItem (view, NSLocalizedString(@"Hide Sidebar", nil), @selector(toggleSidebar:), @"s",
              cmd | NSAlternateKeyMask);
   [view addItem: [NSMenuItem separatorItem]];
-  PVAddItem (view, @"Zoom In", @selector(zoomIn:), @"+", 0);
-  PVAddItem (view, @"Zoom Out", @selector(zoomOut:), @"-", 0);
-  PVAddItem (view, @"Zoom to Fit", @selector(zoomToFit:), @"0", 0);
-  PVAddItem (view, @"Actual Size", @selector(actualSize:), @"1", 0);
+  PVAddItem (view, NSLocalizedString(@"Zoom In", nil), @selector(zoomIn:), @"+", 0);
+  PVAddItem (view, NSLocalizedString(@"Zoom Out", nil), @selector(zoomOut:), @"-", 0);
+  PVAddItem (view, NSLocalizedString(@"Zoom to Fit", nil), @selector(zoomToFit:), @"0", 0);
+  PVAddItem (view, NSLocalizedString(@"Actual Size", nil), @selector(actualSize:), @"1", 0);
   [view addItem: [NSMenuItem separatorItem]];
-  PVAddItem (view, @"Slideshow", @selector(startSlideshow:), @"F", 0);
+  PVAddItem (view, NSLocalizedString(@"Slideshow", nil), @selector(startSlideshow:), @"F", 0);
 
-  go = PVSubmenu (menu, @"Go");
-  PVAddItem (go, @"Previous", @selector(goPrevious:), @"", 0);
-  PVAddItem (go, @"Next", @selector(goNext:), @"", 0);
-  PVAddItem (go, @"First", @selector(goFirst:), @"", 0);
-  PVAddItem (go, @"Last", @selector(goLast:), @"", 0);
+  go = PVSubmenu (menu, NSLocalizedString(@"Go", nil));
+  PVAddItem (go, NSLocalizedString(@"Previous", nil), @selector(goPrevious:), @"", 0);
+  PVAddItem (go, NSLocalizedString(@"Next", nil), @selector(goNext:), @"", 0);
+  PVAddItem (go, NSLocalizedString(@"First", nil), @selector(goFirst:), @"", 0);
+  PVAddItem (go, NSLocalizedString(@"Last", nil), @selector(goLast:), @"", 0);
 
-  tools = PVSubmenu (menu, @"Tools");
-  PVAddItem (tools, @"Rotate Left", @selector(rotateLeft:), @"l", 0);
-  PVAddItem (tools, @"Rotate Right", @selector(rotateRight:), @"r", 0);
+  tools = PVSubmenu (menu, NSLocalizedString(@"Tools", nil));
+  PVAddItem (tools, NSLocalizedString(@"Rotate Left", nil), @selector(rotateLeft:), @"l", 0);
+  PVAddItem (tools, NSLocalizedString(@"Rotate Right", nil), @selector(rotateRight:), @"r", 0);
 
-  windows = PVSubmenu (menu, @"Window");
-  PVAddItem (windows, @"Minimize", @selector(performMiniaturize:), @"m", 0);
-  PVAddItem (windows, @"Close", @selector(performClose:), @"", 0);
+  windows = PVSubmenu (menu, NSLocalizedString(@"Window", nil));
+  PVAddItem (windows, NSLocalizedString(@"Minimize", nil), @selector(performMiniaturize:), @"m", 0);
+  PVAddItem (windows, NSLocalizedString(@"Close", nil), @selector(performClose:), @"", 0);
   [NSApp setWindowsMenu: windows];
 
-  help = PVSubmenu (menu, @"Help");
-  PVAddItem (help, @"Preview Help", @selector(showHelp:), @"?", 0);
+  help = PVSubmenu (menu, NSLocalizedString(@"Help", nil));
+  PVAddItem (help, NSLocalizedString(@"Preview Help", nil), @selector(showHelp:), @"?", 0);
 
-  PVAddItem (menu, @"Hide", @selector(hide:), @"h", 0);
-  PVAddItem (menu, @"Quit", @selector(terminate:), @"q", 0);
+  PVAddItem (menu, NSLocalizedString(@"Hide", nil), @selector(hide:), @"h", 0);
+  PVAddItem (menu, NSLocalizedString(@"Quit", nil), @selector(terminate:), @"q", 0);
   [NSApp setMainMenu: menu];
 }
 
@@ -182,8 +182,8 @@ PVSubmenu (NSMenu *menu, NSString *title)
     }
   if (![PVImage isPDFPath: path] && ![PVImage isImagePath: path])
     {
-      NSRunAlertPanel (@"Preview can't open this file.",
-                       @"%@ isn't a picture or a PDF.", @"OK", nil, nil,
+      NSRunAlertPanel (NSLocalizedString(@"Preview can't open this file.", nil),
+                       NSLocalizedString(@"%@ isn't a picture or a PDF.", nil), @"OK", nil, nil,
                        [path lastPathComponent]);
       return NO;
     }
@@ -192,7 +192,7 @@ PVSubmenu (NSMenu *menu, NSString *title)
   NS_HANDLER
     {
       NSLog (@"Preview: opening %@: %@", path, localException);
-      NSRunAlertPanel (@"The file couldn't be opened.", @"%@: %@", @"OK",
+      NSRunAlertPanel (NSLocalizedString(@"The file couldn't be opened.", nil), @"%@: %@", @"OK",
                        nil, nil, [path lastPathComponent],
                        [localException reason]);
       viewer = nil;
@@ -219,7 +219,7 @@ PVSubmenu (NSMenu *menu, NSString *title)
 
   [self endOffer];
   [panel setAllowsMultipleSelection: YES];
-  [panel setTitle: @"Open"];
+  [panel setTitle: NSLocalizedString(@"Open", nil)];
   if ([panel runModalForDirectory: nil file: nil
                             types: [self openableTypes]] != NSOKButton)
     return;
@@ -367,7 +367,7 @@ PVSubmenu (NSMenu *menu, NSString *title)
     return;
   panel = [NSOpenPanel openPanel];
   [panel setAllowsMultipleSelection: YES];
-  [panel setTitle: @"Open"];
+  [panel setTitle: NSLocalizedString(@"Open", nil)];
   [panel setAllowedFileTypes: [self openableTypes]];
   [panel setDirectory: dir != nil ? dir : NSHomeDirectory ()];
   [panel center];

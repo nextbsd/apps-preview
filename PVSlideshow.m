@@ -255,7 +255,7 @@ NSString *const PVSlideshowEndedNotification = @"PVSlideshowEnded";
 - (void) togglePause
 {
   paused = !paused;
-  [self say: paused ? @"Paused: Space plays on" : @"Playing"];
+  [self say: paused ? NSLocalizedString(@"Paused: Space plays on", nil) : NSLocalizedString(@"Playing", nil)];
   [self restartTimer];
 }
 
@@ -280,7 +280,7 @@ NSString *const PVSlideshowEndedNotification = @"PVSlideshowEnded";
   [window makeFirstResponder: view];
   if (pdf != nil || image == nil)
     [self load];
-  [self say: @"← → to go back and on · Space pauses · Esc ends"];
+  [self say: NSLocalizedString(@"← → to go back and on · Space pauses · Esc ends", nil)];
   [self restartTimer];
 }
 

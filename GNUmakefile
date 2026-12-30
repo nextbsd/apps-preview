@@ -19,6 +19,8 @@ include $(GNUSTEP_MAKEFILES)/common.make
 GNUSTEP_INSTALLATION_DOMAIN = SYSTEM
 
 APP_NAME = Preview
+Preview_LANGUAGES = English Japanese
+Preview_LOCALIZED_RESOURCE_FILES = Localizable.strings
 Preview_OBJC_FILES = main.m PVController.m PVViewer.m PVViews.m PVStyle.m \
 	PVImage.m PVPDFDocument.m PVExport.m PVSlideshow.m PVPrint.m
 Preview_CC_FILES = PVPoppler.cc

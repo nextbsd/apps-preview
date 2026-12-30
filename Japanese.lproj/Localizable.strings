@@ -1,0 +1,395 @@
+/* PVController.m:79 */
+"Clear Menu" = "メニューを消去";
+
+/* PVController.m:101 */
+"Preview" = "プレビュー";
+
+/* PVController.m:105 */
+"About Preview" = "プレビューについて";
+
+/* PVController.m:108 */
+"File" = "ファイル";
+
+/* PVController.m:109 */
+"Open…" = "開く...";
+
+/* PVController.m:110 */
+"Open Recent" = "最近使った項目を開く";
+
+/* PVController.m:113, PVController.m:154 */
+"Close" = "閉じる";
+
+/* PVController.m:114, PVViewer.m:898 */
+"Save" = "保存";
+
+/* PVController.m:115 */
+"Export…" = "書き出す...";
+
+/* PVController.m:117 */
+"Print…" = "プリント...";
+
+/* PVController.m:119 */
+"Get Info" = "情報を見る";
+
+/* PVController.m:121 */
+"Edit" = "編集";
+
+/* PVController.m:122 */
+"Cut" = "カット";
+
+/* PVController.m:123, PVViews.m:991 */
+"Copy" = "コピー";
+
+/* PVController.m:124 */
+"Paste" = "ペースト";
+
+/* PVController.m:125 */
+"Select All" = "すべてを選択";
+
+/* PVController.m:127 */
+"Find…" = "検索...";
+
+/* PVController.m:128 */
+"Find Next" = "次を検索";
+
+/* PVController.m:129 */
+"Find Previous" = "前を検索";
+
+/* PVController.m:131 */
+"View" = "表示";
+
+/* PVController.m:132, PVViewer.m:1428 */
+"Hide Sidebar" = "サイドバーを隠す";
+
+/* PVController.m:135 */
+"Zoom In" = "拡大";
+
+/* PVController.m:136 */
+"Zoom Out" = "縮小";
+
+/* PVController.m:137 */
+"Zoom to Fit" = "ウインドウに合わせる";
+
+/* PVController.m:138 */
+"Actual Size" = "実際のサイズ";
+
+/* PVController.m:140 */
+"Slideshow" = "スライドショー";
+
+/* PVController.m:142 */
+"Go" = "移動";
+
+/* PVController.m:143 */
+"Previous" = "前へ";
+
+/* PVController.m:144 */
+"Next" = "次へ";
+
+/* PVController.m:145 */
+"First" = "最初";
+
+/* PVController.m:146 */
+"Last" = "最後";
+
+/* PVController.m:148 */
+"Tools" = "ツール";
+
+/* PVController.m:149 */
+"Rotate Left" = "左に回転";
+
+/* PVController.m:150 */
+"Rotate Right" = "右に回転";
+
+/* PVController.m:152 */
+"Window" = "ウインドウ";
+
+/* PVController.m:153 */
+"Minimize" = "最小化";
+
+/* PVController.m:157 */
+"Help" = "ヘルプ";
+
+/* PVController.m:158 */
+"Preview Help" = "プレビュー ヘルプ";
+
+/* PVController.m:160 */
+"Hide" = "隠す";
+
+/* PVController.m:161 */
+"Quit" = "終了";
+
+/* PVController.m:185 */
+"Preview can't open this file." = "プレビューではこのファイルを開けません。";
+
+/* PVController.m:186 */
+"%@ isn't a picture or a PDF." = "%@ はイメージでも PDF でもありません。";
+
+/* PVController.m:195 */
+"The file couldn't be opened." = "ファイルを開けませんでした。";
+
+/* PVController.m:222, PVController.m:370, PVViewer.m:224 */
+"Open" = "開く";
+
+/* PVExport.m:65 */
+"Low" = "低";
+
+/* PVExport.m:67 */
+"Medium" = "中";
+
+/* PVExport.m:69 */
+"High" = "高";
+
+/* PVExport.m:70 */
+"Best" = "最高";
+
+/* PVExport.m:92 */
+"This can't be saved in that format." = "その形式では保存できません。";
+
+/* PVExport.m:98 */
+"About %@" = "約 %@";
+
+/* PVExport.m:99 */
+"About %.1f MB" = "約 %.1f MB";
+
+/* PVExport.m:103 */
+"%@, %@ only" = "%1$@、%2$@ のみ";
+
+/* PVExport.m:130 */
+" copy" = " のコピー";
+
+/* PVExport.m:133 */
+"Working out the size…" = "サイズを計算中...";
+
+/* PVExport.m:154, PVExport.m:244, PVViewer.m:1261 */
+"Where" = "場所";
+
+/* PVExport.m:222, PVExport.m:229, PVExport.m:317 */
+"Export" = "書き出す";
+
+/* PVExport.m:237 */
+"Save as" = "名前";
+
+/* PVExport.m:258 */
+"Other…" = "その他...";
+
+/* PVExport.m:262, PVViewer.m:1237, PVViewer.m:1253 */
+"Format" = "フォーマット";
+
+/* PVExport.m:276 */
+"Quality" = "品質";
+
+/* PVExport.m:294 */
+"Size" = "サイズ";
+
+/* PVExport.m:297 */
+"Full size: %ld × %ld" = "原寸: %1$ld × %2$ld";
+
+/* PVExport.m:301 */
+"Half size: %d × %d" = "半分: %1$d × %2$d";
+
+/* PVExport.m:329, PVExport.m:379, PVViewer.m:228, PVViewer.m:898 */
+"Cancel" = "キャンセル";
+
+/* PVExport.m:360 */
+"Give the copy a name." = "コピーに名前を付けてください。";
+
+/* PVExport.m:361 */
+"A name can't be empty or have a slash in it." = "名前は空にできず、スラッシュも使えません。";
+
+/* PVExport.m:369 */
+"That's the PDF itself." = "それは PDF そのものです。";
+
+/* PVExport.m:370 */
+"Choose another name or place for the copy." = "コピーには別の名前か場所を選んでください。";
+
+/* PVExport.m:376 */
+"“%@” already exists. Do you want to replace it?" = "「%@」はすでにあります。置き換えますか?";
+
+/* PVExport.m:378 */
+"The file in %@ will be replaced." = "%@ にあるファイルが置き換えられます。";
+
+/* PVExport.m:378 */
+"Replace" = "置き換え";
+
+/* PVExport.m:385 */
+"The copy couldn't be saved." = "コピーを保存できませんでした。";
+
+/* PVExport.m:386 */
+"%@ couldn't be written in %@." = "%1$@ を %2$@ に書き込めませんでした。";
+
+/* PVImage.m:301 */
+"Grey" = "グレイ";
+
+/* PVImage.m:307 */
+" with transparency" = "、透明部分あり";
+
+/* PVImage.m:309 */
+", 16 bits a channel" = "、16 ビット/チャンネル";
+
+/* PVPDFDocument.m:371 */
+"%@ · %.0f × %.0f mm" = "%1$@ · %2$.0f × %3$.0f mm";
+
+/* PVPDFDocument.m:373 */
+"%@ · %g × %g in" = "%1$@ · %2$g × %3$g インチ";
+
+/* PVPDFDocument.m:377 */
+"%g × %g in" = "%1$g × %2$g インチ";
+
+/* PVSlideshow.m:258 */
+"Paused: Space plays on" = "一時停止中: スペースで再開";
+
+/* PVSlideshow.m:258 */
+"Playing" = "再生中";
+
+/* PVSlideshow.m:283 */
+"← → to go back and on · Space pauses · Esc ends" = "← → で前後に移動 · スペースで一時停止 · Esc で終了";
+
+/* PVStyle.m:279 */
+"Zero KB" = "0 KB";
+
+/* PVStyle.m:281 */
+"%lld KB" = "%lld KB";
+
+/* PVStyle.m:284 */
+"%.1f MB" = "%.1f MB";
+
+/* PVStyle.m:285 */
+"%.2f GB" = "%.2f GB";
+
+/* PVViewer.m:207 */
+"Locked PDF" = "ロックされた PDF";
+
+/* PVViewer.m:220 */
+"“%@” is locked with a password." = "「%@」はパスワードでロックされています。";
+
+/* PVViewer.m:221 */
+"That password didn't open it. Try again:" = "そのパスワードでは開けませんでした。もう一度入力してください:";
+
+/* PVViewer.m:222 */
+"Enter the password to open it:" = "開くためのパスワードを入力してください:";
+
+/* PVViewer.m:295 */
+"This PDF is locked with a password." = "この PDF はパスワードでロックされています。";
+
+/* PVViewer.m:296 */
+"Preview can't open %@: it needs a password." = "%@ を開けません: パスワードが必要です。";
+
+/* PVViewer.m:299 */
+"The PDF couldn't be opened." = "PDF を開けませんでした。";
+
+/* PVViewer.m:300 */
+"%@ is damaged, or isn't a PDF." = "%@ は壊れているか、PDF ではありません。";
+
+/* PVViewer.m:322 */
+"The picture couldn't be opened." = "イメージを開けませんでした。";
+
+/* PVViewer.m:323 */
+"%@ is damaged, or is in a format Preview can't read." = "%@ は壊れているか、プレビューで読めない形式です。";
+
+/* PVViewer.m:507 */
+"Fit" = "合わせる";
+
+/* PVViewer.m:860, PVViewer.m:868 */
+"The picture couldn't be saved." = "イメージを保存できませんでした。";
+
+/* PVViewer.m:861 */
+"Preview can't write %@ pictures. Use Export to save a copy in another format." = "プレビューは %@ のイメージを書き込めません。「書き出す」で別の形式のコピーを保存してください。";
+
+/* PVViewer.m:869 */
+"%@ couldn't be written: you may not have permission to change it." = "%@ に書き込めませんでした: 変更するアクセス権がない可能性があります。";
+
+/* PVViewer.m:894 */
+"Do you want to keep %@ turned?" = "%@ を回転したままにしますか?";
+
+/* PVViewer.m:896 */
+"Preview saves it turned. If you don't save it, it stays as it was." = "回転した状態で保存します。保存しなければ元のままです。";
+
+/* PVViewer.m:898 */
+"Don't Save" = "保存しない";
+
+/* PVViewer.m:946 */
+"No matches for %@" = "%@ に一致するものはありません";
+
+/* PVViewer.m:948 */
+"%lu %@ for %@" = "%3$@: %1$lu %2$@";
+
+/* PVViewer.m:954 */
+"Page %d of %d" = "%1$d / %2$d ページ";
+
+/* PVViewer.m:960 */
+"%@ — page %d of %d" = "%1$@ — %2$d / %3$d ページ";
+
+/* PVViewer.m:974 */
+"%lu in %@" = "%2$@ に %1$lu 件";
+
+/* PVViewer.m:977 */
+"%lu of %lu in %@" = "%3$@ の %2$lu 件中 %1$lu 件目";
+
+/* PVViewer.m:982, PVViewer.m:1249 */
+"%ld × %ld pixels" = "%1$ld × %2$ld ピクセル";
+
+/* PVViewer.m:1033 */
+"0 of 0" = "0 / 0";
+
+/* PVViewer.m:1040 */
+"%ld of %lu" = "%1$ld / %2$lu";
+
+/* PVViewer.m:1217 */
+"Home" = "ホーム";
+
+/* PVViewer.m:1228 */
+"Pages" = "ページ数";
+
+/* PVViewer.m:1229 */
+"Page size" = "ページサイズ";
+
+/* PVViewer.m:1230 */
+"Title" = "タイトル";
+
+/* PVViewer.m:1231 */
+"Author" = "作成者";
+
+/* PVViewer.m:1232 */
+"Producer" = "作成アプリケーション";
+
+/* PVViewer.m:1233 */
+"Created with" = "作成に使ったアプリケーション";
+
+/* PVViewer.m:1235 */
+"Created" = "作成日";
+
+/* PVViewer.m:1236, PVViewer.m:1252 */
+"File size" = "ファイルサイズ";
+
+/* PVViewer.m:1249 */
+"Dimensions" = "大きさ";
+
+/* PVViewer.m:1254 */
+"Colour" = "カラー";
+
+/* PVViewer.m:1255 */
+"Resolution" = "解像度";
+
+/* PVViewer.m:1256 */
+"%.0f pixels per inch" = "%.0f ピクセル/インチ";
+
+/* PVViewer.m:1258 */
+"Taken" = "撮影日";
+
+/* PVViewer.m:1259 */
+"Camera" = "カメラ";
+
+/* PVViewer.m:1304 */
+"Info: %@" = "情報: %@";
+
+/* PVViewer.m:1370 */
+"Page %d" = "%d ページ";
+
+/* PVViewer.m:1428 */
+"Show Sidebar" = "サイドバーを表示";
+
+/* PVViews.m:53 */
+"Search" = "検索";
+
+/* PVViews.m:1000 */
+"Search for “%@”" = "「%@」を検索";
